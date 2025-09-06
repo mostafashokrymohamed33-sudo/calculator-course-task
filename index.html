@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+</head>
+<body class="intel-one-mono-uu ">
+
+    <div class="back">
+        <div class="back1">
+            <div class="card"></div>
+        </div>
+        <div class="back2">
+        </div>
+    </div>
+    <div class="auth" class="auth">
+        <form action="">
+            <h1 > log In</h1>
+            <input type="email" placeholder="typr your email ...." >
+            <input required type="password" placeholder="type password ...." >
+            <input style="width: fit-content;" type="submit" value="log in" onclick="authTrue()">
+        </form>
+        <form action="">
+            <h1> Sign Up</h1>
+            <input required type="text" placeholder="username" id="up">
+            <input required type="password"  placeholder="type password ..." id="password1">
+            <input required type="password"  placeholder="confirm password ..." id="password2">
+            <input required style="width: fit-content;" type="submit" value="Sign Up" >
+        </form>
+        <div class="skip" onclick="authTrue()">
+            Skip auth >>>
+        </div>
+    </div>
+    <div class=" container">
+            <div id="show" style="
+                grid-column: 1 / 4;
+                grid-row: 1 / 2;
+                align-items: center;padding: 10px;font-size: 300%;
+                min-width: fit-content;
+            ">
+            </div>
+            <div class="card ">C</div>
+            <div class="card">1</div>
+            <div class="card">2</div>
+            <div class="card">3</div>
+            <div class="card">÷</div>
+            <div class="card">4</div>
+            <div class="card">5</div>
+            <div class="card">6</div>
+            <div class="card">x</div>
+            <div class="card">7</div>
+            <div class="card">8</div>
+            <div class="card">9</div>
+            <div class="card">-</div>
+            <div class="card">.</div>
+            <div class="card">0</div>
+            <div class="card">+</div>
+            <div class="card">=</div>
+    </div>
+</body>
+<script>
+    for(let i=0;i<900;i++){
+        let div=document.createElement('div');
+        div.className='card';
+        div.style.animationDelay=`${i*10/500}s`;
+        document.getElementsByClassName('back1')[0].appendChild(div);
+    }
+    let cards=document.getElementsByClassName('card');
+    let show="";
+    let oldShow=false;
+    for(let card of cards){
+        card.addEventListener('click',()=>{
+            if(oldShow){
+                show="";
+                oldShow=false;
+            }
+            if(card.innerText=="C"){
+                show="";}
+            else if(card.innerText=="="){
+                show=eval(show.replace(/x/g,'*').replace(/÷/g,'/'));
+                oldShow=true
+            }
+            else{
+                show+=card.innerText;
+            }
+            document.getElementById('show').innerText=show;
+        });
+    }
+    let forms=document.getElementsByTagName('form');
+    for(let form of forms){
+        form.addEventListener('submit',(e)=>{
+            e.preventDefault();
+            if(document.getElementById('password1').value!=document.getElementById('password2')?.value){
+                alert('password not matched');
+                return;
+            }
+            alert('form submitted');
+        });
+    }
+    function authTrue(){
+        document.getElementsByClassName('auth')[0].style.height='0px';
+    }
+</script>
+</html>
